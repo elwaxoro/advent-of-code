@@ -5,9 +5,18 @@ import org.elwaxoro.advent.PuzzleDayTester
 /**
  * Day 1: Dusty Shed
  */
-class Dec01: PuzzleDayTester(1, 2026) {
+class Dec01 : PuzzleDayTester(1, 2026) {
 
-    override fun part1(): Any = loadToInt().groupBy { it }.entries.sortedByDescending { it.value.size }.take(3).fold(1L) { a, b -> a * b.key }
+    override fun part1(): Any = countThings(compareByDescending { it.value })
 
-    override fun part2(): Any = loadToInt().groupBy { it }.entries.sortedBy { it.value.size }.take(3).fold(1L) { a, b -> a * b.key }
+    override fun part2(): Any = countThings(compareBy { it.value })
+
+    private fun countThings(comparator: Comparator<Map.Entry<Int, Int>>): Long =
+        loadToInt()
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sortedWith(comparator)
+            .take(3)
+            .fold(1L) { acc, entry -> acc * entry.key }
 }
