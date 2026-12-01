@@ -3,8 +3,8 @@
 # advent-of-code
 Just having some fun solving [Advent of Code](https://adventofcode.com/) with [Kotlin](https://kotlinlang.org/)
 
-## 2025 puzzles
-[2025 puzzles are here](https://github.com/elwaxoro/advent-of-code/tree/main/advent/src/test/kotlin/org/elwaxoro/advent/y2025)
+## 2026 puzzles
+[2026 puzzles are here](https://github.com/elwaxoro/advent-of-code/tree/elwaxoro/2026/advent/src/test/kotlin/org/elwaxoro/advent/y2026)
 
 ## How to has?
 
