@@ -7,8 +7,14 @@ import org.elwaxoro.advent.PuzzleDayTester
  */
 class Dec01 : PuzzleDayTester(1, 2026) {
 
+    /**
+     * contraptions, gizmos, and apparatuses
+     */
     override fun part1(): Any = countThings(compareByDescending { it.value })
 
+    /**
+     * thingamabobs, thingamajigs, and screws
+     */
     override fun part2(): Any = countThings(compareBy { it.value })
 
     private fun countThings(comparator: Comparator<Map.Entry<Int, Int>>): Long =
