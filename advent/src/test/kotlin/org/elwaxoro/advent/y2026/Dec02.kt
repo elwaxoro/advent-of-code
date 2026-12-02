@@ -29,7 +29,7 @@ class Dec02 : PuzzleDayTester(2, 2026) {
 
     private fun Iterable<Char>.distance(): Int = zipWithNext(::distanceTo).sum()
 
-    private fun distanceTo(a: Char, b: Char): Int = (waypoints.indexOf(b) - waypoints.indexOf(a)).let { dist -> 
+    private fun distanceTo(a: Char, b: Char): Int = (waypoints.indexOf(b) - waypoints.indexOf(a)).let { dist ->
         dist.takeIf { it > 0 } ?: (dist + waypoints.length)
     }
 }
