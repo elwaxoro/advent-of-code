@@ -3,6 +3,7 @@ package org.elwaxoro.advent
 import java.math.BigInteger
 import java.security.MessageDigest
 import java.util.Collections
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -236,7 +237,7 @@ fun <T> Iterable<T>.combinations(length: Int): Sequence<List<T>> =
     sequence {
         val pool = this@combinations as? List<T> ?: toList()
         val n = pool.size
-        if (length > n) return@sequence
+        if (length !in 1..n) return@sequence
         val indices = IntArray(length) { it }
         while (true) {
             yield(indices.map { pool[it] })
@@ -301,3 +302,9 @@ fun <T> MutableList<T>.reverseSpan(a: Int, b: Int) {
         Collections.swap(this, x, y)
     }
 }
+
+/**
+ * equality check that allows some slop
+ */
+fun Double.approxEquals(that: Double): Boolean = abs(this - that) <= 1E-5
+

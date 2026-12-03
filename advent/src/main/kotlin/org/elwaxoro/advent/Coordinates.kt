@@ -143,8 +143,12 @@ data class Coord(val x: Int = 0, val y: Int = 0, val d: Char? = null) {
     fun add(dxy: Coord): Coord =
         Coord(x + dxy.x, y + dxy.y, d)
 
+    operator fun plus(other: Coord): Coord = add(other)
+
     fun subtract(dxy: Coord): Coord =
         Coord(x - dxy.x, y - dxy.y, d)
+
+    operator fun minus(other: Coord): Coord = subtract(other)
 
     /**
      * List of neighbors in cardinal directions only [N,S,E,W], excluding this coord
@@ -174,7 +178,8 @@ data class Coord(val x: Int = 0, val y: Int = 0, val d: Char? = null) {
     }
 
     /**
-     * Simplistic rotations for multiples of 90 degrees only
+     * Simplistic rotations for multiples of 90 degrees only around the origin (0,0)
+     * [d] is preserved
      */
     fun rotate(rotation: Int): Coord =
         when (Math.floorMod(rotation, 360)) {
@@ -184,6 +189,13 @@ data class Coord(val x: Int = 0, val y: Int = 0, val d: Char? = null) {
             270 -> Coord(-y, x, d)
             else -> throw IllegalStateException("Coord $this does not support rotation $rotation")
         }
+
+    /**
+     * Rotations around a pivot point other than origin:
+     * subtract the pivot, rotate around origin, add to pivot
+     * [d] is preserved
+     */
+    fun rotate(rotation: Int, pivot: Coord): Coord = (this - pivot).rotate(rotation) + pivot
 
     /**
      * Return the list of all coords in a rectangle from this coord to the target coord, treating the two coords as corners
@@ -399,6 +411,30 @@ fun List<String>.parseCoords(invert: Boolean = false, filter: Set<Char> = setOf(
             Coord(x, y, d.takeUnless { blank }).takeUnless { filter.contains(d) }
         }
     }.toSet()
+
+/**
+ * A list of coords makes a square if:
+ * size is 4
+ * all edges are the same length
+ * both diagonals are the same length
+ * the coords aren't actually all the same point (edge lengths will be 0)
+ */
+fun List<Coord>.isSquare(): Boolean {
+    // can't be a square without 4 corners
+    if (size != 4) return false
+
+    // calculate all distance pairs, should be 6: 4 shorter edges, 2 longer diagonals
+    val distances = combinations(2).map { (a, b) ->
+        a.distance(b)
+    }.filter { it >= 1.0 }.sorted().toList()
+
+    if (distances.size != 6) return false
+
+    val edges = distances.take(4)
+    val diagonals = distances.takeLast(2)
+
+    return edges.all { it.approxEquals(edges.first()) } && diagonals.all { it.approxEquals(diagonals.first()) }
+}
 
 enum class HexDir { E, W, NE, NW, SE, SW }
 
