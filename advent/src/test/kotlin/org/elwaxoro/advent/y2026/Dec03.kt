@@ -3,7 +3,6 @@ package org.elwaxoro.advent.y2026
 import org.elwaxoro.advent.Coord
 import org.elwaxoro.advent.PuzzleDayTester
 import org.elwaxoro.advent.combinations
-import org.elwaxoro.advent.isSquare
 
 /**
  * Day 3: Foggy Forest
