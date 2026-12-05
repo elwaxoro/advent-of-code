@@ -14,7 +14,7 @@ class Dec05 : PuzzleDayTester(5, 2026) {
         buttons.flatMap { btn1 ->
             buttons.flatMap { btn2 ->
                 buttons.map { btn3 ->
-                    listOf(btn1, btn2, btn3).click()
+                    listOf(btn1, btn2, btn3).fold("0") { acc, button -> button.click(acc) }
                 }
             }
         }.distinct().sumOf(String::toInt)
@@ -37,8 +37,6 @@ class Dec05 : PuzzleDayTester(5, 2026) {
         }
         seen.sumOf(String::toLong)
     }
-
-    private fun List<Button>.click(): String = fold("0") { acc, button -> button.click(acc) }
 
     private fun loader() = load(delimiter = " ").map { it.trim('[', ']') }.map { btn ->
         when {
