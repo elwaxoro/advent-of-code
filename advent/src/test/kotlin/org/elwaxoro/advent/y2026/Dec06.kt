@@ -42,11 +42,11 @@ class Dec06 : PuzzleDayTester(6, 2026) {
         )
 
         // Test all 8 orientations (4 corners x 2 choices for East vs North)
-        val (grid, offset) = corners.flatMap { origin ->
-            val (a, b) = origin.edges.keys.toList()
+        val (grid, offset) = corners.flatMap { corner ->
+            val (a, b) = corner.edges.keys.toList()
             listOf(
-                buildGrid(origin, east = a, north = b),
-                buildGrid(origin, east = b, north = a)
+                buildGrid(corner, east = a, north = b),
+                buildGrid(corner, east = b, north = a)
             )
         }.firstNotNullOf { grid ->
             // since this ALMOST worked but not quite. need to calculate some offsets and see if any actually math
