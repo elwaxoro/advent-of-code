@@ -51,7 +51,7 @@ class Dec06 : PuzzleDayTester(6, 2026) {
         }.firstNotNullOf { grid ->
             // since this ALMOST worked but not quite. need to calculate some offsets and see if any actually math
             // instead of looking for exact matches in the grid against the anchors, calculate each anchor's offset
-            // Each anchor gives a candidate translation shift: anchorCoord = localCoord + offset
+            // Each anchor produces an offset: offset = anchor - whereTheGridActuallyPutTheAnchor
             // If all the offsets are identical, this is the correctly oriented grid!
             anchors.map { (anchorNode, anchorCoord) ->
                 anchorCoord - grid.getValue(anchorNode)
