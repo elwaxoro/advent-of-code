@@ -110,8 +110,8 @@ class Dec06 : PuzzleDayTester(6, 2026) {
      * one that hasn't been visited yet (prev) AND will be the one with 2 or 3 edges
      * the corner is the one with 2 edges, stop there
      */
-    private fun walkEdge(origin: Node, firstStep: Node, dir: Dir): Map<Node, Coord> = buildMap {
-        var prev = origin
+    private fun walkEdge(corner: Node, firstStep: Node, dir: Dir): Map<Node, Coord> = buildMap {
+        var prev = corner
         var curr = firstStep
         var coord = Coord(0, 0)
 
