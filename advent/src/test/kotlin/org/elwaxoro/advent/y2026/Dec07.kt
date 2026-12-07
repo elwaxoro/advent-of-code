@@ -13,7 +13,7 @@ class Dec07 : PuzzleDayTester(7, 2026) {
 
     override fun part1(): Any = solve("SHOVEL")
 
-    override fun part2(): Any = "Enable Z3 in build.gradle.kts then uncomment Z3 code here" //solveZ3("X")
+    override fun part2(): Any = "Enable Z3 in build.gradle.kts then uncomment Z3 code in this file" //solveZ3("X")
 
     /**
      * Idea: just keep looping the equations, solving all possible locations until the target is found
