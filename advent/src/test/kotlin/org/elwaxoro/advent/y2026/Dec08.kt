@@ -65,11 +65,11 @@ class Dec08 : PuzzleDayTester(8, 2026) {
         return seed[idx.toInt()]
     }
 
-    private fun loader() = load().take(3).let { (seed, start, length) ->
+    private fun loader() = load().take(3).map { it.substringAfter(": ").trim() }.let { (seed, start, length) ->
         Parameters(
-            seed.replace("Seed: ", ""),
-            start.replace("Password start: ", "").trim().toInt(),
-            length.replace("Password length: ", "").trim().toInt(),
+            seed,
+            start.toInt(),
+            length.toInt(),
         )
     }
 
