@@ -9,28 +9,20 @@ class Dec08 : PuzzleDayTester(8, 2026) {
 
     /**
      * start with idx = 1, find idx letters that start from the idx(th) letter, reverse and append to end of string
+     * build a huge string and grab what's needed
+     * Refactored after to just use part 2's code
      */
-    override fun part1(): Any = loader().let { params ->
-        var password = params.seed
-        var idx = 1
-        while (password.length < (params.start + params.length)) {
-            val reverse = password.substring(idx - 1, idx - 1 + idx).reversed()
-            password += reverse
-            idx++
-        }
-        password.substring(params.start - 1, params.start - 1 + params.length)
-    }
+    override fun part1(): Any = solve()
 
     /**
      * Same as part 1, but need to add 100_000_000_000_000 to Parameters.start
-     * Observation: the middle isn't super important, the front isn't read once the string is long enough
-     * Every step k adds k letters to the string
-     * 
      * Observation: the entire string can't matter since its too large to store, 
-     * need to run backwards and find where each char in the password came from in the seed
+     * need to run backwards one char at a time
      */
-    override fun part2(): Any = loader().let { params ->
-        val targetStart = params.start.toLong() + 100_000_000_000_000L
+    override fun part2(): Any = solve(100_000_000_000_000L)
+
+    private fun solve(pad: Long = 0L): String = loader().let { params ->
+        val targetStart = params.start.toLong() + pad
         (0 until params.length).map { offset ->
             charAt(params.seed, targetStart - 1L + offset)
         }.joinToString("")
@@ -41,7 +33,7 @@ class Dec08 : PuzzleDayTester(8, 2026) {
      * is defined by the triangle formula (k * (k+1))/2
      * this is the same just with the starting seed tacked onto the front
      */
-    fun triangle(k: Long, seed: String): Long = seed.length + k * (k + 1L) / 2L
+    private fun triangle(k: Long, seed: String): Long = seed.length + k * (k + 1L) / 2L
 
     /**
      * Binary search to find where the targetIdx came from within the starting seed
