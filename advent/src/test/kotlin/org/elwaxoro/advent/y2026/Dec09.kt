@@ -19,7 +19,7 @@ class Dec09 : PuzzleDayTester(9, 2026) {
      * This is almost all of part 1, refactored for use in part 2
      * Grows only by placing fully-constrained pipes/traces
      * Returns false if it hits an invalid state
-     * Returns true once it's grown everywhere it can
+     * Returns true once it's grown everywhere it can and is now stuck/complete
      */
     private fun MutableMap<Coord, Tile>.grow(): Boolean {
         var progress = true
