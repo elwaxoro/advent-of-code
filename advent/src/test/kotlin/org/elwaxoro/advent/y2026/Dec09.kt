@@ -9,34 +9,6 @@ import org.elwaxoro.advent.PuzzleDayTester
  */
 class Dec09 : PuzzleDayTester(9, 2026) {
 
-    /**
-     * After multiple refactors, I've just smashed all the tile things into one class
-     * Note: my Coord/Dir helper classes assume north is +y with 0,0 being bottom left
-     * this puzzle needed 0,0 to be top left, so N and S are swapped here
-     */
-    private enum class Tile(val symbol: Char, val score: Int, val dirs: Set<Dir> = emptySet()) {
-        OPEN('.', 0),
-        BLOCKED('#', 0),
-        VERTICAL('|', 2, setOf(Dir.N, Dir.S)),
-        HORIZONTAL('-', 3, setOf(Dir.E, Dir.W)),
-        CORNER_F('F', 5, setOf(Dir.E, Dir.N)),
-        CORNER_7('7', 7, setOf(Dir.N, Dir.W)),
-        CORNER_L('L', 11, setOf(Dir.E, Dir.S)),
-        CORNER_J('J', 13, setOf(Dir.S, Dir.W));
-
-        // pipes are tiles that can connect in 2 directions
-        val isPipe: Boolean get() = dirs.isNotEmpty()
-
-        companion object {
-            val PIPES = entries.filter { it.isPipe }
-            private val BY_SYMBOL = entries.associateBy { it.symbol }
-            private val BY_DIRS = PIPES.associateBy { it.dirs }
-
-            fun fromChar(c: Char): Tile = BY_SYMBOL[c] ?: error("Unknown tile: $c")
-            fun fromDirs(dirs: Set<Dir>): Tile = BY_DIRS[dirs] ?: error("No pipe for dirs: $dirs")
-        }
-    }
-
     override fun part1(): Any = loader().toMutableMap().apply { grow() }.score()
 
     override fun part2(): Any = loader().let { board ->
@@ -191,4 +163,33 @@ class Dec09 : PuzzleDayTester(9, 2026) {
     private fun loader(): Map<Coord, Tile> = load().flatMapIndexed { y, row ->
         row.mapIndexed { x, c -> Coord(x, y) to Tile.fromChar(c) }
     }.toMap()
+
+
+    /**
+     * After multiple refactors, I've just smashed all the tile things into one class
+     * Note: my Coord/Dir helper classes assume north is +y with 0,0 being bottom left
+     * this puzzle needed 0,0 to be top left, so N and S are swapped here
+     */
+    private enum class Tile(val symbol: Char, val score: Int, val dirs: Set<Dir> = emptySet()) {
+        OPEN('.', 0),
+        BLOCKED('#', 0),
+        VERTICAL('|', 2, setOf(Dir.N, Dir.S)),
+        HORIZONTAL('-', 3, setOf(Dir.E, Dir.W)),
+        CORNER_F('F', 5, setOf(Dir.E, Dir.N)),
+        CORNER_7('7', 7, setOf(Dir.N, Dir.W)),
+        CORNER_L('L', 11, setOf(Dir.E, Dir.S)),
+        CORNER_J('J', 13, setOf(Dir.S, Dir.W));
+
+        // pipes are tiles that can connect in 2 directions
+        val isPipe: Boolean get() = dirs.isNotEmpty()
+
+        companion object {
+            val PIPES = entries.filter { it.isPipe }
+            private val BY_SYMBOL = entries.associateBy { it.symbol }
+            private val BY_DIRS = PIPES.associateBy { it.dirs }
+
+            fun fromChar(c: Char): Tile = BY_SYMBOL[c] ?: error("Unknown tile: $c")
+            fun fromDirs(dirs: Set<Dir>): Tile = BY_DIRS[dirs] ?: error("No pipe for dirs: $dirs")
+        }
+    }
 }
