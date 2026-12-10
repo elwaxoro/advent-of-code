@@ -52,15 +52,13 @@ class Dec10 : PuzzleDayTester(10, 2026) {
                 while (queue.isNotEmpty()) {
                     val curr = queue.removeFirst()
                     val nextDist = getValue(curr) + 1
-                    for (neighbor in curr.neighbors()) {
-                        if (neighbor !in walls && neighbor !in this) {
-                            if (neighbor in starts) {
-                                check(start == null) { "Found multiple starts in a maze" }
-                                start = neighbor
-                            }
-                            put(neighbor, nextDist)
-                            queue.add(neighbor)
+                    curr.neighbors().filter { it !in walls && it !in this }.forEach { neighbor ->
+                        if (neighbor in starts) {
+                            check(start == null) { "Found multiple starts in a maze" }
+                            start = neighbor
                         }
+                        put(neighbor, nextDist)
+                        queue.add(neighbor)
                     }
                 }
             }
@@ -96,7 +94,7 @@ class Dec10 : PuzzleDayTester(10, 2026) {
             val walls = mazes.first().walls // all mazes in a block share the same walls
             val starts = mazes.map { it.start }
             val shelters = mazes.map { it.shelter }
-            val visited = mutableSetOf(starts)
+            val best = mutableMapOf(starts to 0)
             val queue = PriorityQueue(listOf(starts.toState(0)))
 
             while (queue.isNotEmpty()) {
@@ -112,8 +110,10 @@ class Dec10 : PuzzleDayTester(10, 2026) {
                     val next = current.map { coord ->
                         coord.move(dir).takeUnless { it in walls } ?: coord
                     }
-                    if (visited.add(next)) {
-                        queue.add(next.toState(dist + 1))
+                    val nextDist = dist + 1
+                    if (nextDist < (best[next] ?: Int.MAX_VALUE)) {
+                        best[next] = nextDist
+                        queue.add(next.toState(nextDist))
                     }
                 }
             }
