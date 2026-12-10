@@ -66,16 +66,16 @@ class Dec10 : PuzzleDayTester(10, 2026) {
             Maze(
                 start = start ?: error("No start found for shelter $shelter"),
                 shelter = shelter,
-                walls = walls,
                 distances = distances,
             )
         }
 
-        Block(mazes)
+        Block(mazes, walls)
     }
 
     private data class Block(
         val mazes: List<Maze>,
+        val walls: Set<Coord>, // all mazes in a block share the same walls
     ) {
         fun shortestPaths(): Int = mazes.sumOf { it.distances.getValue(it.start) }
 
@@ -91,7 +91,6 @@ class Dec10 : PuzzleDayTester(10, 2026) {
          * Sort the queue for minimum of (distance traveled + farthest robot) then by farthest robot
          */
         fun shortestGroupPath(): Int {
-            val walls = mazes.first().walls // all mazes in a block share the same walls
             val starts = mazes.map { it.start }
             val shelters = mazes.map { it.shelter }
             val best = mutableMapOf(starts to 0)
@@ -140,7 +139,6 @@ class Dec10 : PuzzleDayTester(10, 2026) {
     private data class Maze(
         val start: Coord,
         val shelter: Coord,
-        val walls: Set<Coord>,
         val distances: Map<Coord, Int>,
     )
 }
