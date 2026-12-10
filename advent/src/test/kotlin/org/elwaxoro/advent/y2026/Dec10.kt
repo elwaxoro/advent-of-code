@@ -45,7 +45,7 @@ class Dec10 : PuzzleDayTester(10, 2026) {
         // idea: for each start run a loop with a progress tracker. absorb open spaces into a new set, keep track of the shelter but explore until no more spaces are available
         // refactor: start with each shelter instead, flood fill the maze and generate a distance map at the same time
         val mazes = shelters.map { shelter ->
-            var subStart: Coord? = null
+            var start: Coord? = null
             val queue = mutableListOf(shelter)
             val distances = buildMap {
                 put(shelter, 0)
@@ -55,8 +55,8 @@ class Dec10 : PuzzleDayTester(10, 2026) {
                     for (neighbor in curr.neighbors()) {
                         if (neighbor !in walls && neighbor !in this) {
                             if (neighbor in starts) {
-                                check(subStart == null) { "Found multiple starts in a maze" }
-                                subStart = neighbor
+                                check(start == null) { "Found multiple starts in a maze" }
+                                start = neighbor
                             }
                             put(neighbor, nextDist)
                             queue.add(neighbor)
@@ -66,7 +66,7 @@ class Dec10 : PuzzleDayTester(10, 2026) {
             }
 
             Maze(
-                start = subStart ?: error("No start found for shelter $shelter"),
+                start = start ?: error("No start found for shelter $shelter"),
                 shelter = shelter,
                 walls = walls,
                 distances = distances,
