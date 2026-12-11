@@ -1,4 +1,11 @@
-package org.elwaxoro.advent
+package org.elwaxoro.advent.y2026
+
+import org.elwaxoro.advent.PuzzleDayTester
+import org.elwaxoro.advent.mergeAllOverlap
+import org.elwaxoro.advent.overlap
+import org.elwaxoro.advent.reflectFrom
+import org.elwaxoro.advent.remove
+import org.elwaxoro.advent.shift
 
 /**
  * Day 11: Sprawling Warehouse
