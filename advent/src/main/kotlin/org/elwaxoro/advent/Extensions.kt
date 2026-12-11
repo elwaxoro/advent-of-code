@@ -98,6 +98,36 @@ fun Iterable<LongRange>.mergeAllOverlap(): List<LongRange> {
 }
 
 /**
+ * Number of values contained in this range (0 if empty)
+ * Ex: (5L..10L).size() returns 6L
+ */
+fun LongRange.size(): Long = if (isEmpty()) 0L else last - first + 1L
+
+/**
+ * Shifts both endpoints of a range by delta
+ * Ex: (10L..20L).shift(-5L) returns (5L..15L)
+ */
+fun LongRange.shift(delta: Long): LongRange = (first + delta)..(last + delta)
+
+/**
+ * Reflects a range across a pivot point (equivalent to mapping x -> pivot - x)
+ * Endpoints swap because subtracting a larger value yields a smaller result
+ * Ex: (2L..5L).reflectFrom(10L) returns (5L..8L)
+ */
+fun LongRange.reflectFrom(pivot: Long): LongRange = (pivot - last)..(pivot - first)
+
+/**
+ * Returns the intersecting sub-range between two ranges, or null if they do not overlap
+ * Named overlap() to avoid colliding with Kotlin stdlib Iterable.intersect()
+ * Ex: (0L..10L).overlap(5L..15L) returns (5L..10L)
+ */
+fun LongRange.overlap(other: LongRange): LongRange? {
+    val start = max(first, other.first)
+    val end = min(last, other.last)
+    return if (start <= end) start..end else null
+}
+
+/**
  * Pads a list of anything to the desired size, using the final object as the pad object
  * ex
  * listOf(1,2,3).padTo(10)
